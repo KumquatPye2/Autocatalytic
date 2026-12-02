@@ -1,0 +1,12 @@
+{
+  "name": "autocatalytic-network",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser-based exploration of random catalytic reaction networks.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

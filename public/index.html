@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how simple binary chemicals form random catalytic reaction networks. An interactive simulation of chemical complexity and the origins of life.">
+  <meta name="theme-color" content="#0b2027">
+  <title>Autocatalytic Network · EvoStevo</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experiment">Skip to simulation</a>
+  <header class="site-header wrap">
+    <a class="identity" href="./" aria-label="Autocatalytic Network home"><img src="./favicon.svg" alt="" width="38" height="38"><span>Autocatalytic<span class="identity-sub">An EvoStevo experiment</span></span></a>
+    <nav aria-label="Main navigation"><a href="#experiment">Explore</a><a href="#model">The model</a><a href="https://evostevo.com/">EvoStevo</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">COMPLEX SYSTEMS · ORIGINS OF LIFE</p><h1 id="page-title">Simple chemicals.<br><span>Emergent complexity.</span></h1></div>
+      <p class="intro-copy">Can a collection of simple molecules build something more?<br class="desktop-break"> Create a chemical network, let its reactions unfold, and explore the patterns that emerge.</p>
+    </section>
+
+    <section id="experiment" class="experiment" aria-labelledby="experiment-title">
+      <aside class="controls">
+        <div class="section-heading"><span class="eyebrow">YOUR EXPERIMENT</span><h2 id="experiment-title">Shape the starting conditions</h2></div>
+        <form id="network-form">
+          <div class="field"><label for="food-length">Maximum food length</label><select id="food-length" name="length" aria-describedby="food-help"><option value="2">2 bits · 6 food chemicals</option><option value="3">3 bits · 14 food chemicals</option><option value="4">4 bits · 30 food chemicals</option></select><p id="food-help" class="help">All binary strings up to this length form the initial food set.</p></div>
+          <div class="field"><label for="probability">Reaction probability</label><div class="number-unit"><input id="probability" name="probability" type="number" value="0.08" min="0" max="1" step="any" required aria-describedby="probability-help"><span>0–1</span></div><p id="probability-help" class="help">The chance of creating each candidate reaction. Higher values tend to form denser networks.</p></div>
+          <details class="seed-settings"><summary>Reproduce an experiment</summary><div class="field"><label for="seed">Random seed</label><input id="seed" name="seed" type="number" value="2" min="0" max="2147483647" step="1" required aria-describedby="seed-help"><p id="seed-help" class="help">The same settings and seed reproduce the same network.</p></div><button id="random-seed" class="text-button" type="button">Choose a random seed</button></details>
+          <button class="button secondary full" type="submit">New network</button>
+        </form>
+        <div class="advance-section"><button id="advance" class="button primary full" type="button">Advance one generation</button><p class="help">Realize pending reactions, then discover reactions involving the new chemicals.</p></div>
+        <p id="message" class="message" role="status" aria-live="polite" aria-atomic="true">Preparing your network…</p>
+        <div class="key"><h3>Reading the network</h3><ul><li><span class="key-node food" aria-hidden="true"></span>Initial food chemical</li><li><span class="key-node present" aria-hidden="true"></span>New chemical in the network</li><li><span class="key-node potential" aria-hidden="true"></span>Potential chemical</li><li><span class="key-node reaction" aria-hidden="true"></span>Reaction</li></ul><div class="edge-key"><span><i class="reactant-line" aria-hidden="true"></i>Fragments</span><span><i class="catalyst-line" aria-hidden="true"></i>Catalyst</span><span><i class="product-line" aria-hidden="true"></i>Joined chemical</span></div></div>
+      </aside>
+
+      <div class="network-panel">
+        <div class="stats" aria-label="Network statistics">
+          <div><span class="stat-label">GENERATION</span><strong id="generation">0</strong></div><div><span class="stat-label">CHEMICAL SPECIES</span><strong id="species-count">6</strong></div><div><span class="stat-label">REACTIONS</span><strong id="reaction-count">0</strong></div><div class="status-stat"><span class="stat-label">LEGACY AUTOCATALYTIC TEST <a href="#status-explanation" aria-label="Understand the legacy autocatalytic test">ⓘ</a></span><strong id="autocatalytic">—</strong></div>
+        </div>
+        <div class="graph-shell"><div class="graph-topline"><span id="graph-caption">Reaction network</span><span id="layout-status">Live layout</span></div>
+          <canvas id="network" tabindex="0" aria-label="Interactive chemical reaction network" aria-describedby="canvas-help graph-note">Your browser does not support canvas. The chemical selector and reaction table below provide the same network information.</canvas>
+          <div class="graph-toolbar" role="group" aria-label="Graph controls"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">−</button><button id="fit" type="button">Fit</button><button id="layout-toggle" type="button" aria-pressed="false">Pause layout</button></div>
+          <p id="canvas-help" class="graph-help">Drag a chemical to rearrange. Drag the background to pan. Use + / − to zoom.</p>
+        </div>
+        <div class="network-bottom"><p id="network-summary">Building network…</p><p id="graph-note"></p></div>
+      </div>
+    </section>
+
+    <section class="inspection" aria-labelledby="inspection-title"><div class="inspection-heading"><div><p class="eyebrow">LOOK A LITTLE CLOSER</p><h2 id="inspection-title">Inside the network</h2></div><p>Every connection has a role. Inspect a chemical or read the reactions directly.</p></div>
+      <div class="inspection-grid"><div class="chemical-card"><label for="chemical-select">Inspect a chemical</label><select id="chemical-select" aria-describedby="chemical-info"></select><p id="chemical-info" class="chemical-info">Select a chemical to see its role.</p><p class="help">Choose here or select a node in the graph. Keyboard users can pan the graph with arrow keys.</p></div>
+        <div class="reaction-card"><div class="table-heading"><h3>Reactions</h3><label class="search-label"><span class="sr-only">Filter reactions by chemical</span><input id="reaction-filter" type="search" placeholder="Find a chemical…" maxlength="128"></label></div><p id="table-help" class="help">Each row connects two fragments, a catalyst, and their joined chemical. Links represent reaction roles, not reaction rates.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Reaction table"><table aria-describedby="table-help"><thead><tr><th scope="col">Fragments</th><th scope="col">Catalyst</th><th scope="col">Joined chemical</th><th scope="col">State</th></tr></thead><tbody id="reaction-rows"></tbody></table></div><div class="pagination"><p id="reaction-results" role="status"></p><div><button id="previous-page" type="button">Previous</button><button id="next-page" type="button">Next</button></div></div></div>
+      </div>
+    </section>
+
+    <section id="model" class="model-section" aria-labelledby="model-title"><div><p class="eyebrow">BEHIND THE EXPERIMENT</p><h2 id="model-title">A small model of<br>a very big question.</h2><p>How might chemical complexity arise from simple ingredients? Random catalytic networks offer a way to explore that question.</p></div><div class="model-details">
+      <details open><summary>How the simulation works</summary><p>Chemicals are binary strings such as <code>0</code>, <code>11</code>, or <code>010</code>. The food set contains every nonempty string up to your chosen length. Candidate joining and splitting reactions are sampled independently using the reaction probability. Each created reaction is assigned an existing catalyst different from its fragments and joined chemical.</p><p>Advancing realizes every pending reaction, adds missing chemicals from either side, and samples reactions involving the new chemicals. Chemicals are not consumed. A new network uses the settings above; advancing always uses the current network’s settings.</p></details>
+      <details id="status-explanation"><summary>What does “legacy autocatalytic” mean?</summary><p>The original application’s test returns Yes when every chemical species that has appeared occurs on at least one reaction side. It does not independently test whether each species can be regenerated, whether catalysts are available for each step, or whether the network is a formally defined autocatalytic set. This version preserves that original calculation.</p><p>“Pending” means a reaction has not yet been realized, rather than necessarily indicating a new chemical. Chemical entries can include duplicates; species count shows distinct binary strings. Duplicate entries and the original catalyst selection and reaction deduplication rules are preserved.</p></details>
+      <details><summary>Why does the network stop?</summary><p>The experiment stops advancing when no pending reactions remain, or when there are more than 40 chemical entries, matching the original website’s growth rule. A generation can take the count above 40. That limit is a display-era safeguard, not evidence that the network would stop growing mathematically.</p><p>Food length is limited to 2–4 for a safe, responsive experiment. Length 1 can make the original catalyst search loop forever. Additional computation limits reject an oversized generation in full and leave the previous network intact. Dense graphs show a labeled subset of reactions; the table and statistics still describe the complete computed network.</p></details>
+      <details><summary>Origins and references</summary><p>This is a browser adaptation of the original EvoStevo Autocatalytic Network application. Its inspiration includes Farmer, J. D., Kauffman, S. A., and Packard, N. H. (1986), <a href="https://www.sciencedirect.com/science/article/pii/0167278986902332">“Autocatalytic replication of polymers,”</a> <cite>Physica D</cite>, 22, 50–67; and Stuart Kauffman’s <cite>At Home in the Universe</cite> (1995).</p><p>This exploratory model illustrates network growth. It does not simulate molecular concentrations, energy, spatial chemistry, or the origin of life itself.</p></details>
+    </div></section>
+  </main>
+  <footer class="wrap footer"><span>Autocatalytic Network <span class="footer-separator">/</span> An experiment in emergence</span><a href="https://evostevo.com/">More explorations at EvoStevo</a></footer>
+  <noscript><p class="noscript">Enable JavaScript to run this simulation. All computation takes place in your browser.</p></noscript>
+</body>
+</html>
